@@ -3,7 +3,7 @@ provider "azurerm" {
 
   resource_providers_to_register = [
     "Microsoft.Authorizations",
-    "Microsoft.Conmpute",
+    "Microsoft.Compute",
     "Microsoft.Consumption",
     "Microsoft.ContainerRegistry",
     "Microsoft.ContainerService",
