@@ -1,12 +1,11 @@
 resource "azurerm_resource_group" "main" {
   name     = "rg-aks-project-scus"
-  location = "southcentralus"
+  location = var.location
 
-  tags = {
-    project     = "kubernetes"
-    environment = "lab"
-    region      = "scus"
-    lifecycle   = "temporary"
-    purpose     = "portfolio"
-  }
+  tags = merge(
+    local.common_tags,
+    {
+      purpose = "portfolio"
+    }
+  )
 }
