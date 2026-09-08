@@ -38,3 +38,4 @@ During implementation, the original separate network variables were refactored i
 - Final plan returned `No changes. Your infrastructure matches the configuration.`
 
 [Detailed Section 2 documentation](docs/sections/02-azure-networking-foundation.md)
+
