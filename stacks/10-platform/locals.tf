@@ -17,6 +17,8 @@ locals {
 
   region_short = local.region_short_map[var.location]
 
+  resource_instance = format("%03d", var.container_resource_instance)
+
   names = {
     resource_group          = "rg-aks-project-${local.region_short}"
     virtual_network         = "vnet-aks-project-${local.region_short}"
@@ -26,5 +28,10 @@ locals {
     workload_identity       = "id-cloud-demo-project-${local.region_short}"
     key_vault               = "kv-aks-project-${local.region_short}"
     aks_cluster             = "aks-platform-project-${local.region_short}"
+
+    container_registry = format("craksproject%s%03d",
+      local.region_short,
+      var.container_resource_instance
+    )
   }
 }

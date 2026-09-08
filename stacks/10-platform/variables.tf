@@ -4,6 +4,7 @@ variable "location" {
   default     = "southcentralus"
 }
 
+## Tags ##
 variable "environment" {
   description = "Environment classification for the lab."
   type        = string
@@ -21,7 +22,6 @@ variable "lifecycle_tag" {
   type        = string
   default     = "temporary"
 }
-
 
 ## Networking Configurations ##
 variable "network" {
@@ -51,3 +51,11 @@ variable "network" {
     }
   }
 }
+
+## Resource Instance Tracker(s) ##
+variable "container_resource_instance" {
+  description = "Sequence number for containers requiring an instance suffix"
+  type        = number
+  default     = 1
+}
+
