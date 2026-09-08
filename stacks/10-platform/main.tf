@@ -1,5 +1,5 @@
 resource "azurerm_resource_group" "main" {
-  name     = "rg-aks-project-${local.region_short}"
+  name     = local.names.resource_group
   location = var.location
 
   tags = merge(

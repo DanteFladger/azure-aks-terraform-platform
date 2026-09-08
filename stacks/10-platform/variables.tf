@@ -4,12 +4,6 @@ variable "location" {
   default     = "southcentralus"
 }
 
-variable "region_abbreviation" {
-  description = "Short region code used in resource naming and tags."
-  type        = string
-  default     = "scus"
-}
-
 variable "environment" {
   description = "Environment classification for the lab."
   type        = string
@@ -19,7 +13,7 @@ variable "environment" {
 variable "project" {
   description = "Project tag value."
   type        = string
-  default     = "kubernetes"
+  default     = "aks-platform"
 }
 
 variable "lifecycle_tag" {
@@ -28,6 +22,8 @@ variable "lifecycle_tag" {
   default     = "temporary"
 }
 
+
+## Networking Configurations ##
 variable "network" {
   description = <<-EOT
         Network configuration for the AKS platform.
