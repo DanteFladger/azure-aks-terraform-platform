@@ -8,9 +8,15 @@ output "location" {
   value       = azurerm_resource_group.main.location
 }
 
-output "aks_subnet_id" {
-  description = "ID of the subnet for AKS nodes."
-  value       = azurerm_subnet.aks_nodes.id
+output "acr_name" {
+  description = "Name of the Azure Container Registry."
+  value       = azurerm_container_registry.main.name
+}
+
+## ID Values ##
+output "aks_control_plane_identity_principal_id" {
+  description = "Microsoft Entra principal ID of the AKS control-plane managed identity."
+  value       = azurerm_user_assigned_identity.aks_platform.principal_id
 }
 
 output "aks_control_plane_identity_id" {
@@ -18,13 +24,12 @@ output "aks_control_plane_identity_id" {
   value       = azurerm_user_assigned_identity.aks_platform.id
 }
 
+output "aks_subnet_id" {
+  description = "ID of the subnet for AKS nodes."
+  value       = azurerm_subnet.aks_nodes.id
+}
+
 output "acr_id" {
   description = "ID of the Azure Container Registry."
   value       = azurerm_container_registry.main.id
 }
-
-output "acr_name" {
-  description = "Name of the Azure Container Registry."
-  value       = azurerm_container_registry.main.name
-}
-
