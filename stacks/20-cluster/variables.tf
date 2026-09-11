@@ -50,3 +50,19 @@ variable "kubernetes_network" {
     dns_ip       = "10.21.0.10"
   }
 }
+
+variable "api_server_authorized_ip_ranges" {
+  description = "Public IPv4 CIDR ranges permitted to reach the AKS API server."
+  type        = list(string)
+
+  validation {
+    condition = (
+      length(var.api_server_authorized_ip_ranges) > 0 &&
+      alltrue([
+        for cidr in var.api_server_authorized_ip_ranges :
+        can(cidrnetmask(cidr))
+      ])
+    )
+    error_message = "Provide at least one valid CIDR range for AKS API-seerver access."
+  }
+}

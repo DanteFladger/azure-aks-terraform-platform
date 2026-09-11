@@ -17,19 +17,30 @@ resource "azurerm_kubernetes_cluster" "main" {
   workload_identity_enabled = true
   run_command_enabled       = true
 
+  tags = local.common_tags
+
   node_provisioning_profile {
     mode = "Manual"
   }
 
   default_node_pool {
     name                        = "system"
-    vm_size                     = var.aks_node_pool.vm_size
-    node_count                  = var.aks_node_pool.node_count
-    zones                       = var.aks_node_pool.zones
+    vm_size                     = var.system_node_pool.vm_size
+    node_count                  = var.system_node_pool.node_count
+    zones                       = var.system_node_pool.zones
     vnet_subnet_id              = local.platform.aks_subnet_id
     type                        = "VirtualMachineScaleSets"
     node_public_ip_enabled      = false
     temporary_name_for_rotation = "systemtmp"
+    os_disk_type                = "Ephemeral"
+    os_disk_size_gb             = 64
+    only_critical_addons_enabled = true
+
+    upgrade_settings {
+      drain_timeout_in_minutes      = 0
+      max_surge                     = "10%"
+      node_soak_duration_in_minutes = 0
+    }
   }
 
   identity {
@@ -43,4 +54,14 @@ resource "azurerm_kubernetes_cluster" "main" {
   depends_on = [
     azurerm_role_assignment.aks_platform_subnet_network_contributor
   ]
+
+  azure_active_directory_role_based_access_control {
+    tenant_id          = data.azurerm_client_config.current.tenant_id
+    azure_rbac_enabled = true
+  }
+
+  api_server_access_profile {
+    authorized_ip_ranges = var.api_server_authorized_ip_ranges
+  }
+
 }

@@ -17,3 +17,5 @@ provider "azurerm" {
     "Microsoft.Storage"
   ]
 }
+
+provider "azuread" {}

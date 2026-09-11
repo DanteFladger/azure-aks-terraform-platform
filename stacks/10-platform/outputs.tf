@@ -13,10 +13,16 @@ output "acr_name" {
   value       = azurerm_container_registry.main.name
 }
 
+
 ## ID Values ##
 output "aks_control_plane_identity_principal_id" {
   description = "Microsoft Entra principal ID of the AKS control-plane managed identity."
   value       = azurerm_user_assigned_identity.aks_platform.principal_id
+}
+
+output "aks_admin_group_object_id" {
+  description = "Microsoft Entra object ID of the AKS administrator group."
+  value       = azuread_group.aks_admins.object_id
 }
 
 output "aks_control_plane_identity_id" {
