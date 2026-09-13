@@ -1,4 +1,4 @@
 moved {
-  from = azurerm_kubernetes_cluster_node_pool.app
-  to   = azurerm_kubernetes_cluster_node_pool.aks
+  from = azurerm_kubernetes_cluster_node_pool.aks
+  to   = azurerm_kubernetes_cluster_node_pool.app
 }

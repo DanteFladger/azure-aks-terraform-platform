@@ -1,5 +1,5 @@
-resource "azurerm_kubernetes_cluster_node_pool" "aks" {
-  name                  = "aks"
+resource "azurerm_kubernetes_cluster_node_pool" "app" {
+  name                  = "app"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.main.id
 
   vm_size              = var.aks_node_pool.vm_size

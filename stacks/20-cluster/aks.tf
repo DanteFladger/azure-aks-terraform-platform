@@ -24,16 +24,16 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   default_node_pool {
-    name                        = "system"
-    vm_size                     = var.system_node_pool.vm_size
-    node_count                  = var.system_node_pool.node_count
-    zones                       = var.system_node_pool.zones
-    vnet_subnet_id              = local.platform.aks_subnet_id
-    type                        = "VirtualMachineScaleSets"
-    node_public_ip_enabled      = false
-    temporary_name_for_rotation = "systemtmp"
-    os_disk_type                = "Ephemeral"
-    os_disk_size_gb             = 64
+    name                         = "system"
+    vm_size                      = var.system_node_pool.vm_size
+    node_count                   = var.system_node_pool.node_count
+    zones                        = var.system_node_pool.zones
+    vnet_subnet_id               = local.platform.aks_subnet_id
+    type                         = "VirtualMachineScaleSets"
+    node_public_ip_enabled       = false
+    temporary_name_for_rotation  = "systemtmp"
+    os_disk_type                 = "Ephemeral"
+    os_disk_size_gb              = 64
     only_critical_addons_enabled = true
 
     upgrade_settings {
