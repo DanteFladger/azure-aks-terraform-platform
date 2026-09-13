@@ -31,7 +31,7 @@ spec:
 
       containers:
         - name: portfolio-app
-          image: craksprojectscus001.azurecr.io/portfolio-app:v2
+          image: craksprojectscus001.azurecr.io/portfolio-app:v3
           imagePullPolicy: IfNotPresent
 
           ports:
