@@ -17,5 +17,5 @@ resource "azurerm_federated_identity_credential" "github_lab" {
 
   issuer   = "https://token.actions.githubusercontent.com"
   audience = ["api://AzureADTokenExchange"]
-  subject  = "repo:DanteFladger/azure-aks-terraform-platform:environment:lab"
+subject = "repo:DanteFladger@60399688/azure-aks-terraform-platform@1357886933:environment:lab"
 }
