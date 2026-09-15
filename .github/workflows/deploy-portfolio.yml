@@ -1,0 +1,102 @@
+name: Deploy Portfolio App
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: portfolio-lab-deployment
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    environment: lab
+
+    outputs:
+      image: ${{ steps.image.outputs.reference }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Sign in to Azure Container Registry
+        run: az acr login --name "${{ vars.ACR_NAME }}"
+
+      - name: Define immutable image reference
+        id: image
+        shell: bash
+        run: |
+          echo "reference=${{ vars.ACR_LOGIN_SERVER }}/${{ vars.IMAGE_NAME }}:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+      - name: Configure Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push container image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./application
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.image.outputs.reference }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy image to AKS
+    needs: build
+    runs-on: [self-hosted, portfolio-lab]
+    environment: lab
+
+    
+
+    steps:
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Obtain temporary AKS credentials
+        run: |
+          az aks get-credentials \
+            --resource-group "${{ vars.AKS_RESOURCE_GROUP }}" \
+            --name "${{ vars.AKS_CLUSTER_NAME }}" \
+            --overwrite-existing
+
+      - name: Configure temporary kubeconfig
+        shell: bash
+        run: |
+          echo "KUBECONFIG=${RUNNER_TEMP}/kubeconfig" >> "$GITHUB_ENV"
+            
+      - name: Deploy immutable image
+        run: |
+          kubectl set image deployment/portfolio-app \
+            "portfolio-app=${{ needs.build.outputs.image }}" \
+            --namespace "${{ vars.AKS_NAMESPACE }}"
+
+          kubectl rollout status deployment/portfolio-app \
+            --namespace "${{ vars.AKS_NAMESPACE }}" \
+            --timeout=5m
+
+      - name: Verify deployment
+        run: |
+          kubectl get deployment portfolio-app \
+            --namespace "${{ vars.AKS_NAMESPACE }}"
+
+          kubectl get pods \
+            --namespace "${{ vars.AKS_NAMESPACE }}" \
+            --selector app.kubernetes.io/name=portfolio-app \
+            --output wide
