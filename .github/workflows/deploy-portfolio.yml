@@ -69,17 +69,17 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      - name: Configure temporary kubeconfig
+        shell: bash
+        run: |
+          echo "KUBECONFIG=${RUNNER_TEMP}/kubeconfig" >> "$GITHUB_ENV"
+
       - name: Obtain temporary AKS credentials
         run: |
           az aks get-credentials \
             --resource-group "${{ vars.AKS_RESOURCE_GROUP }}" \
             --name "${{ vars.AKS_CLUSTER_NAME }}" \
             --overwrite-existing
-
-      - name: Configure temporary kubeconfig
-        shell: bash
-        run: |
-          echo "KUBECONFIG=${RUNNER_TEMP}/kubeconfig" >> "$GITHUB_ENV"
             
       - name: Deploy immutable image
         run: |
