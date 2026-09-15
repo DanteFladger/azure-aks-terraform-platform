@@ -39,3 +39,19 @@ output "acr_id" {
   description = "ID of the Azure Container Registry."
   value       = azurerm_container_registry.main.id
 }
+
+## GitHub OIDC Outputs ##
+output "github_deploy_identity_id" {
+  description = "Azure resource ID of the GitHub Actions deployment identity"
+  value       = azurerm_user_assigned_identity.github_deploy.id
+}
+
+output "github_deploy_client_id" {
+  description = "Client ID used by GitHub Actions to authenticate through OIDC"
+  value       = azurerm_user_assigned_identity.github_deploy.client_id
+}
+
+output "github_deploy_principal_id" {
+  description = "Principal ID used for Azure RBAC assignments"
+  value       = azurerm_user_assigned_identity.github_deploy.principal_id
+}
