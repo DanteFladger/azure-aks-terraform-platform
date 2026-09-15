@@ -62,17 +62,18 @@ jobs:
     
 
     steps:
+
+      - name: Configure temporary kubeconfig
+        shell: bash
+        run: |
+          echo "KUBECONFIG=${RUNNER_TEMP}/kubeconfig" >> "$GITHUB_ENV"
+
       - name: Sign in to Azure with OIDC
         uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Configure temporary kubeconfig
-        shell: bash
-        run: |
-          echo "KUBECONFIG=${RUNNER_TEMP}/kubeconfig" >> "$GITHUB_ENV"
 
       - name: Obtain temporary AKS credentials
         run: |
